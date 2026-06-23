@@ -7,6 +7,7 @@ const pool = require('./config/database');
 // Rotas
 const authRoutes = require('./routes/auth');
 const productRoutes = require('./routes/products');
+const chatRoutes = require('./routes/chat');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -24,6 +25,8 @@ app.get('/health', (req, res) => {
 // Rotas
 app.use('/v1/auth', authRoutes);
 app.use('/v1/products', productRoutes);
+app.use('/v1/chat', chatRoutes);
+
 
 // Tratamento de erro 404
 app.use((req, res) => {

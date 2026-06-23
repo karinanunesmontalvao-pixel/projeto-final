@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { logout } from '../redux/authSlice';
-import { FaShoppingCart, FaUser, FaFootballBall } from 'react-icons/fa';
+import { FaShoppingCart, FaUser, FaFootballBall, FaRobot } from 'react-icons/fa';
 
 export default function Header() {
   const { user } = useSelector(state => state.auth);
@@ -25,9 +25,14 @@ export default function Header() {
             Catálogo
           </Link>
 
+          <Link to="/chat" className="flex items-center gap-1 hover:text-gray-200 bg-red-700 px-3 py-1 rounded-full text-sm font-semibold transition-all hover:bg-red-800">
+            <FaRobot /> Assistente IA
+          </Link>
+
           <Link to="/cart" className="flex items-center gap-1 hover:text-gray-200">
             <FaShoppingCart /> ({items.length})
           </Link>
+
 
           {user ? (
             <div className="flex items-center gap-4">

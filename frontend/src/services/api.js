@@ -34,4 +34,13 @@ export const productService = {
     api.post('/products', productData),
 };
 
+export const chatService = {
+  getAvailableFiles: () =>
+    api.get('/chat/files'),
+  
+  sendMessage: (payload) =>
+    api.post('/chat', payload),
+};
+
 export default api;
+
